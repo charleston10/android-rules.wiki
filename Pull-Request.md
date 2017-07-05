@@ -1,4 +1,4 @@
-# Documentação de comentarios de Pull Request
+# Documentação de comentários de Pull Request
 
 No comentário do arquivo será necessario indicar o grau de importância dele para quem desenvolveu se atentar nos mais prioritários e ter um historico de casos mais acertivo
 Ira seguir o seguinte modelo: Grau de importaria + Comentario
