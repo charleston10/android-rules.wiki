@@ -1,18 +1,18 @@
-Documentação de arquitetura do projeto
+# Documentação de arquitetura do projeto
 
-Camada de DI
+## Camada de DI
 Injecao de dependências Dagger
 
-Data
+## Data
 Camada responsável pela configuração de acesso de dados local ou remota
 
 * Remote - comunicação de informação por meio de API
 * Local - comunicação local de informação para acesso de dados locais como banco de dados
 
-Extensions
+## Extensions
 Prove extensores de funcionalidades de um determinado objeto ou referencia
 
-Features
+## Features
 Camada de todas funcionalidades do projeto onde cada uma funciona por si so, sem acoplamento e dependência de outras funcionalidades
 
 Nessa camada temos as seguintes divisões
@@ -34,14 +34,14 @@ Nessa camada temos as seguintes divisões
         * Routers - gerenciamento de rotas
     * ViewModel - camada de interação com a view e processamento de regras de negócios (inversão de controle e desacoplamento)
 
-Ui
+## Ui
 Componentes de UI reutilizáveis no projeto
 
-Utils 
+## Utils 
 Classes para analyze, configuracoes e abstract de coding
 
-Helpers 
+## Helpers 
 classes para diminuir a complexidade de código
 
-Entities
+## Entities
 Entidades de representação de dados locais para compartilhamento de dados no projeto
