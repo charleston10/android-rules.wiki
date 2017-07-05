@@ -1,6 +1,6 @@
-Documentação de Code Style
+# Documentação de Code Style
 
-Ordem das implementações da classe
+## Ordem das implementações da classe
 - Constants
 - Fields
 - Constructors
@@ -9,7 +9,7 @@ Ordem das implementações da classe
 - Private methods
 - Inner classes or interfaces
 
-Android Resource Naming
+## Android Resource Naming
 *  Todos os nomes de resource seguir a seguinte convenção `<WHERE>_<WHAT>_<DESCRIPTION>`
     - investiment_txt_balance
     - login_lbl_user
@@ -24,7 +24,7 @@ Android Resource Naming
 Observação: Criar variável com nome descritivo exemplo: Intent intento, Double value
 Não fazer: variável com o nome i (Intent i, Int i)-> i pode representar inúmeras atividades, Intent, Índex, Iteração etc
 
-Intents
+## Intents
 
 Cada classe ou fragmento ficara responsável por sua própria instancia, sendo assim o recebimento de valores e atribuição de suas propriedades ficara implícito dentro dela
 Para passagem de valores o nome da variável para obter dados do pacote devera seguir com o prefixo
@@ -35,39 +35,37 @@ Exemplo: EXTRA_USER, ARG_USER
 
 Abaixo segue um exemplo de atribuição de valores passados via intento de maneira implícita na Activity
 
-public class Login extends AppCompactActivity {
+    public class Login extends AppCompactActivity {
+	  private static final String EXTRA_USER = "EXTRA_USER"
 
-	private static final String EXTRA_USER = ‘EXTRA_USER’
-
-	public static getStartIntent(Context context){
+	  public static getStartIntent(Context context){
 		return new Intent(context, Login.class);
-	}
+	  }
 
-	public static getStartIntent(Context context, User user){
+	  public static getStartIntent(Context context, User user){
 		Intent intent = new Intent(context, Login.class);
 		intent.putSerializable(EXTRA_USER, user);
 		return intent;
-	}
+	  }
 
-	@override
-	public void onCreate(Bundle savedIntansce){
+	  @override
+	  public void onCreate(Bundle savedIntansce){
 		Bundle bundle = getIntent().getExtras()
 		User user = (User) bundle.getSerializable(EXTRA_USER)
-	}
-….
-}
+	  }
+     }
 
-Como usar: 
-startActivity(Login.getStartIntent(this));
-startActivity(Login.getStartIntent(this, user));
+_Como usar:_
+* startActivity(Login.getStartIntent(this));
+* startActivity(Login.getStartIntent(this, user));
 
-Regras
+## Regras
 
-Métodos curtos
+### Métodos curtos
 Criar métodos curtos de responsabilidade única para facilitar a manutenção e entendimento do código
 
-private void onRequest(){
-   	api.request(data).callback(…
+    private void onRequest(){
+   	  api.request(data).callback(…
 		success(result){
 			onSuccess(result)
 		}
@@ -75,37 +73,37 @@ private void onRequest(){
 		error {
 			onError(result, error)
 		}
-	);
-}
+	  );
+    }
 
-private void onSuccess(result){
-	//handle result
-}
+   ``private void onSuccess(result){	
+        //handle result
+   }``
 
-private void onError(result, error){
-	//handle error
-}
+   ``private void onError(result, error){	
+      //handle error
+   }``
 
-Nunca ignorar Exceptions
-try {
+## Nunca ignorar Exceptions
+    try {
         serverPort = Integer.parseInt(value);
     } catch (NumberFormatException e) { }
 
-Nunca criar exceções genéricas
-try {
-    someComplicatedIOFunction();        //throw IOException
-    someComplicatedParsingFunction();   //throw ParsingException
-    someComplicatedSecurityFunction();  //throw SecurityException
-} catch (Exception e) {               
-    handleError(); // with one generic handler!
-}
+## Nunca criar exceções genéricas
+    try {
+       someComplicatedIOFunction();        //throw IOException
+       someComplicatedParsingFunction();   //throw ParsingException
+       someComplicatedSecurityFunction();  //throw SecurityException
+    } catch (Exception e) {               
+       handleError(); // with one generic handler!
+    }
 
-TODO
+## TODO
 Utilizar TODO em ultima instancia, apenas utilizar quando ha um impedimento sobre o código para ser refatorado em outro momento
 
-Hungary Annotation
+## Hungary Annotation
 Não utilizar Hungary annotation aplicando prefixos em nomes de classes, variáveis e arquivos
 
-mVariavel
-IOnClickListener
-INameClass / FClass
+* mVariavel
+* IOnClickListener
+* INameClass / FClass
