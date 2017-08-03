@@ -38,11 +38,11 @@ Abaixo segue um exemplo de atribuição de valores passados via intento de manei
     public class Login extends AppCompactActivity {
 	  private static final String EXTRA_USER = "EXTRA_USER"
 
-	  public static getStartIntent(Context context){
+	  public static Intent getStartIntent(Context context){
 		return new Intent(context, Login.class);
 	  }
 
-	  public static getStartIntent(Context context, User user){
+	  public static Intent getStartIntent(Context context, User user){
 		Intent intent = new Intent(context, Login.class);
 		intent.putSerializable(EXTRA_USER, user);
 		return intent;
