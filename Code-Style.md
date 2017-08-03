@@ -56,8 +56,10 @@ Abaixo segue um exemplo de atribuição de valores passados via intento de manei
      }
 
 _Como usar:_
-* startActivity(Login.getStartIntent(this));
-* startActivity(Login.getStartIntent(this, user));
+
+``startActivity(Login.getStartIntent(this));``
+
+``startActivity(Login.getStartIntent(this, user));``
 
 ## Regras
 
