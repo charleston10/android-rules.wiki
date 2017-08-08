@@ -1,111 +1,270 @@
-# Documentação de Code Style
+# Code Style Neon
 
-## Ordem das implementações da classe
-- Constants
-- Fields
-- Constructors
-- Override methods and callbacks (public or private)
-- Public methods
-- Private methods
-- Inner classes or interfaces
+## Java Language Rules
+https://source.android.com/source/code-style.html
+
+## Neon Code Rule
+
+### Class member ordering
+
+There is no single correct solution for this but using a logical and consistent order will improve code learnability and readability. It is recommendable to use the following order:
+
+1. Constants
+2. Fields
+3. Constructors
+4. Override methods and callbacks (public or private)
+5. Public methods
+6. Private methods
+7. Inner classes or interfaces
+
+Example:
+
+```java
+public class MainActivity extends Activity {
+    
+        private String title;
+        private TextView txtViewTitle;
+    
+        public void setTitle(String title) {
+            title = title;
+        }
+    
+        @Override
+        public void onCreate() {
+            ...
+        }
+    
+        private void setUpView() {
+            ...
+        }
+    
+        static class AnInnerClass {
+    
+        }
+    
+    }
+```
+
+If your class is extending an Android component such as an Activity or a Fragment, it is a good practice to order the override methods so that they match the component's lifecycle. For example, if you have an Activity that implements __onCreate()__, __onDestroy()__, __onPause()__ and __onResume()__, then the correct order is:
+
+```java
+public class MainActivity extends Activity {
+
+    //Order matches Activity lifecycle
+    @Override
+    public void onCreate() {}
+
+    @Override
+    public void onResume() {}
+
+    @Override
+    public void onPause() {}
+
+    @Override
+    public void onDestroy() {}
+
+}
+```
+
+### Parameter ordering in methods
+
+When programming for Android, it is quite common to define methods that take a `Context`. If you are writing a method like this, then the __Context__ must be the __first__ parameter.
+
+The opposite case are __callback__ interfaces that should always be the __last__ parameter.
+
+Examples:
+
+```java
+// Context always goes first
+public User loadUser(Context context, int userId);
+
+// Callbacks always go last
+public void loadUserAsync(Context context, int userId, UserCallback callback);
+```
+
+### String constants, naming, and values
+Many elements of the Android SDK such as `SharedPreferences`, `Bundle`, or `Intent` use a key-value pair approach so it's very likely that even for a small app you end up having to write a lot of String constants.
+    When using one of these components, you __must__ define the keys as a `static final` fields and they should be prefixed as indicated below.
+    
+   | Element            | Field Name Prefix |
+    | -----------------  | ----------------- |
+    | SharedPreferences  | `PREF_`             |
+    | Bundle             | `BUNDLE_`           |
+    | Fragment Arguments | `ARGUMENT_`         |
+    | Intent Extra       | `EXTRA_`            |
+    | Intent Action      | `ACTION_`           |
+    
+   Note that the arguments of a Fragment - `Fragment.getArguments()` - are also a Bundle. However, because this is a quite common use of Bundles, we define a different prefix for them.
+    
+   Example:
+    
+```java
+    // Note the value of the field is the same as the name to avoid duplication issues
+    static final String PREF_EMAIL = "PREF_EMAIL";
+    static final String BUNDLE_AGE = "BUNDLE_AGE";
+    static final String ARGUMENT_USER_ID = "ARGUMENT_USER_ID";
+    
+    // Intent-related items use full package name as value
+    static final String EXTRA_SURNAME = "com.myapp.extras.EXTRA_SURNAME";
+static final String ACTION_OPEN_USER = "com.myapp.action.ACTION_OPEN_USER";
+```
+
+### Arguments in Fragments and Activities
+
+When data is passed into an `Activity `or `Fragment` via an `Intent` or a `Bundle`, the keys for the different values __must__ follow the rules described in the section above.
+
+When an `Activity` or `Fragment` expects arguments, it should provide a `public static` method that facilitates the creation of the relevant `Intent` or `Fragment`.
+
+In the case of Activities the method is usually called `getStartIntent()`:
+
+```java
+public static Intent getStartIntent(Context context, User user) {
+	Intent intent = new Intent(context, ThisActivity.class);
+	intent.putParcelableExtra(EXTRA_USER, user);
+	return intent;
+}
+```
+
+For Fragments it is named `newInstance()` and handles the creation of the Fragment with the right arguments:
+
+```java
+public static UserFragment newInstance(User user) {
+	UserFragment fragment = new UserFragment;
+	Bundle args = new Bundle();
+	args.putParcelable(ARGUMENT_USER, user);
+	fragment.setArguments(args)
+	return fragment;
+}
+```
+
+__Note 1__: These methods should go at the top of the class before `onCreate()`.
+
+__Note 2__: If we provide the methods described above, the keys for extras and arguments should be `private` because there is not need for them to be exposed outside the class.
+
+### Line length limit
+
+Code lines should not exceed __120 characters__. If the line is longer than this limit there are usually two options to reduce its length:
+
+* Extract a local variable or method (preferable).
+* Apply line-wrapping to divide a single line into multiple ones.
+
+There are two __exceptions__ where it is possible to have lines longer than 100:
+
+* Lines that are not possible to split, e.g. long URLs in comments.
+* `package` and `import` statements.
 
 ## Android Resource Naming
-*  Todos os nomes de resource seguir a seguinte convenção `<WHERE>_<WHAT>_<DESCRIPTION>`
-    - investiment_txt_balance
-    - login_lbl_user
-    - login_btn_access
-* Layouts: `<WHAT>_<DESCRIPTION>.xml`
-    - investiment_deposit.xml
-    - investiment_rescue.xml
-* Variáveis `<WHAT>_<DESCRIPTION>` com CamelCase
-    - btnDeposit
-    - txtRescue
-    - listValue
-Observação: Criar variável com nome descritivo exemplo: Intent intento, Double value
-Não fazer: variável com o nome i (Intent i, Int i)-> i pode representar inúmeras atividades, Intent, Índex, Iteração etc
 
-## Intents
+* BASIC PRINCIPLE
+ * All resource names follow a simple convention. `<WHERE>_<WHAT>_<DESCRIPTION>`
 
-Cada classe ou fragmento ficara responsável por sua própria instancia, sendo assim o recebimento de valores e atribuição de suas propriedades ficara implícito dentro dela
-Para passagem de valores o nome da variável para obter dados do pacote devera seguir com o prefixo
-EXTRA_ para Activity
-ARG_ para Fragment
+* Layouts:
+ *  `<WHAT>_<DESCRIPTION>.xml` *eg. activity_main.xml*
+    * `<WHAT>` activity, fragment, view, item ou layout
+    
+* Strings:
+    *  `<WHERE>_<DESCRIPTION>` *eg. onboarding_title, home_subtitle*
+         * `<WHERE>` reduced name of the activity/fragment/view (onboarding)
+         * `<DESCRIPTION>`what it is (subtitle)
 
-Exemplo: EXTRA_USER, ARG_USER
+* Ids:
+    *  `<WHERE>_<WHAT>_<DESCRIPTION>` *eg. edit_financial_btn_confirm*
+        * `<WHERE>` reduced name of the activity/fragment/view (edit_financial)
+        * `<WHAT>` btn, txt, lyt, img, edt, etc. (btn)
+        * `<DESCRIPTION>` what this do, or what it is (confirm)
 
-Abaixo segue um exemplo de atribuição de valores passados via intento de maneira implícita na Activity
+* Dimensions
+ *  `<WHERE>_<WHAT>_<DESCRIPTION>` *eg. edit_financial_margin_confirm*
+   * `<WHERE>` reduced name of the activity/fragment/view (edit_financial)
+   * `<WHAT>` width, height, size, margin, etc. (margin)
+   * `<DESCRIPTION>` what this do, or what it is (confirm)
 
-    public class Login extends AppCompactActivity {
-	  private static final String EXTRA_USER = "EXTRA_USER"
+Let's first describe every element briefly. After the advantages, we'll see how this applies to each resource type.
 
-	  public static Intent getStartIntent(Context context){
-		return new Intent(context, Login.class);
-	  }
+## `<WHAT>`
 
-	  public static Intent getStartIntent(Context context, User user){
-		Intent intent = new Intent(context, Login.class);
-		intent.putSerializable(EXTRA_USER, user);
-		return intent;
-	  }
+Indicate what the resource actually represents, often a standard Android view class. Limited options per resource type.
+(e.g. MainActivity -> activity)
 
-	  @override
-	  public void onCreate(Bundle savedIntansce){
-		Bundle bundle = getIntent().getExtras()
-		User user = (User) bundle.getSerializable(EXTRA_USER)
-	  }
-     }
+## `<WHERE>`
 
-_Como usar:_
+Describe where it logically belongs in the app.
+(e.g. MainActivity -> main, ArticleDetailFragment -> articledetail)
 
-``startActivity(Login.getStartIntent(this));``
+## `<DESCRIPTION>`
+Differentiate multiple elements in one screen.
+(e.g. title)
 
-``startActivity(Login.getStartIntent(this, user));``
+## LAYOUTS
+`<WHAT>_<DESCRIPTION>`
 
-## Regras
+Layouts are relatively simple, as there usually are only a few layouts per screen. Therefore the rule can be simplified to:
 
-### Métodos curtos
-Criar métodos curtos de responsabilidade única para facilitar a manutenção e entendimento do código
+`<WHAT>` is one of the following:
 
-    private void onRequest(){
-   	  api.request(data).callback(…
-		success(result){
-			onSuccess(result)
-		}
+|  Prefix |  Usage |   
+|---|---|---|---|---|
+|  activity | contentview for activity  |   
+|  fragment |  view for a fragment |  
+|  view | inflated by a custom view  |   
+|  item |  layout used in list/recycler/gridview |  
+|  layout |  layout reused using the include tag |  
 
-		error {
-			onError(result, error)
-		}
-	  );
-    }
+Examples:
+* `activity_main`: content view of the MainActivity
+* `fragment_articledetail`: view for the ArticleDetailFragment
+* `view_menu`: layout inflated by custom view class MenuView
+* `item_article`: list item in ArticleRecyclerView
+* `layout_actionbar_back_button`: layout for an actionbar with a backbutton (too simple to be a customview)
 
-   ``private void onSuccess(result){	
-        //handle result
-   }``
+## STRINGS
+`<WHERE>_<DESCRIPTION>`
 
-   ``private void onError(result, error){	
-      //handle error
-   }``
+We use `<WHERE>` to indicate where the string will be used:
 
-## Nunca ignorar Exceptions
-    try {
-        serverPort = Integer.parseInt(value);
-    } catch (NumberFormatException e) { }
 
-## Nunca criar exceções genéricas
-    try {
-       someComplicatedIOFunction();        //throw IOException
-       someComplicatedParsingFunction();   //throw ParsingException
-       someComplicatedSecurityFunction();  //throw SecurityException
-    } catch (Exception e) {               
-       handleError(); // with one generic handler!
-    }
+Examples:
+* `article_detail_title`: title of ArticleDetailFragment
+* `feedback_explanation`: feedback explanation in FeedbackFragment
+* `feedback_name_hint`: hint of name field in FeedbackFragment
+* `all_done`: generic "done" string
 
-## TODO
-Utilizar TODO em ultima instancia, apenas utilizar quando ha um impedimento sobre o código para ser refatorado em outro momento
+`<WHERE>` obviously is the same for all resources in the same view.
 
-## Hungary Annotation
-Não utilizar Hungary annotation aplicando prefixos em nomes de classes, variáveis e arquivos
+## IDS
+For IDs, `<WHAT>` is the class name of the xml element it belongs to. Next is the screen the ID is in, followed by an optional description to distinguish similar elements in one screen.
 
-* mVariavel
-* IOnClickListener
-* INameClass / FClass
+`<WHERE>_<WHAT>_<DESCRIPTION>`
+Examples:
+* `tab_main` -> TabLayout in MainActivity
+* `img_menu_profile` -> profile image in custom MenuView
+* `txt_detail_title` -> title TextView in DetailFragment
+
+## DIMENSIONS
+Apps should only define a limited set of dimensions, which are constantly reused. This makes most dimensions all by default.
+Therefore you should mostly use:
+
+`all_<WHAT>_<DESCRIPTION>`
+
+and optionally use the screen specific variant:
+
+`<WHERE>_<WHAT>_<DESCRIPTION>`
+
+Where `<WHAT>` is one of the following:
+
+|  Prefix |  Usage |  
+|---|---|---|---|---|
+|  width |  width in dp |
+|  height |  height in dp
+|  size |   if width == height|  
+|   margin |  margin in dp |  
+|  padding |  padding in dp |  
+| textsize  | size of text in sp  |  
+
+Note that this list only contains the most used `<WHAT>s`. Other dimensions qualifiers like: rotation, scale,... are usually only used in drawables and as such less reused.
+
+Examples:
+* `height_toolbar`: height of all toolbars
+* `textsize_medium`: medium size of all text
+* `size_menu_icon`: size of icons in menu
+* `height_menu_profileimage`: height of profile image in menu
