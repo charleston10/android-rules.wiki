@@ -3,7 +3,7 @@
 ## Java Language Rules
 https://source.android.com/source/code-style.html
 
-## Neon Code Rule
+## Code Rule
 
 ### Class member ordering
 
