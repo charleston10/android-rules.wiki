@@ -1,4 +1,4 @@
-# Code Style Neon
+# Code Style
 
 ## Java Language Rules
 https://source.android.com/source/code-style.html
